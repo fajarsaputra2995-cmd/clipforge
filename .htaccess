@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|worker\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^lib/ - [F,L]
+    RewriteRule ^data/ - [F,L]
+</IfModule>
